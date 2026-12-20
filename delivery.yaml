@@ -1,0 +1,12 @@
+# What the delivery platform does with this app. See https://github.com/poc-myci/delivery#what-an-app-team-writes
+checks: # on every pull request, and again before a release
+  - name: unit-tests
+    image: node:26-alpine
+    run: node --test
+smoke: { port: 8080, path: /health } # the built image has to answer here
+postDeploy: # in the cluster, before users reach a new version
+  run: wget -qO- "$APP_URL/" | grep Hello
+  timeoutMinutes: 2
+runtime:
+  env: # public, so no secrets
+    all: { GREETING: Hello }
