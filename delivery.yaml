@@ -4,6 +4,7 @@ checks: # on every pull request, and again before a release
     image: node:26-alpine
     run: node --test
 smoke: { port: 8080, path: /health } # the built image has to answer here
+access: { public: true } # users reach it. Other apps may call it only when they are named here
 postDeploy: # in the cluster, before users reach a new version
   run: wget -qO- "$APP_URL/" | grep Hello
   timeoutMinutes: 2
